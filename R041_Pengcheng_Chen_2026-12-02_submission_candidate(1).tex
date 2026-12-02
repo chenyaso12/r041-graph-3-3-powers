@@ -1,0 +1,241 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ci}{\chi_i}
+\newcommand{\ch}{\operatorname{ch}}
+\title[Colouring $3/3$-powers]{The $2\Delta+1$ bound for the $3/3$-powers of graphs}
+\author{Pengcheng Chen}
+\date{December 2, 2026}
+\subjclass[2020]{05C15}
+\keywords{Fractional powers, incidence colouring, Lov\'asz local lemma, Hall's theorem, independent transversals}
+\begin{document}
+\begin{abstract}
+We give a proof of the conjecture of Mozafari-Nia and Iradmusa that the third power of the three-subdivision of every finite simple graph of maximum degree $\Delta\geq2$ has chromatic number at most $2\Delta+1$. For $\Delta\geq10$, independently sampled incoming colour sets reduce the problem to simultaneous local systems of distinct representatives. A uniform estimate for the probabilities of Hall obstructions permits an application of the Lov\'asz local lemma. The estimate is reduced by a monotone comparison to ten explicit rational inequalities at degree ten. For degrees five through nine, we give bounded-degree decompositions and coordinated list colourings of two-factor pieces. Combined with the previously known degrees two through four, the arguments cover the entire range.
+\end{abstract}
+\maketitle
+\section{Introduction}
+All graphs are finite, simple and undirected. The graph $G^{3/3}$ is the third power of the graph obtained by replacing each edge of $G$ by a path of length three. Mozafari-Nia and Iradmusa \cite[Conjecture 1.9]{MI21} conjectured the following bound. The degree-two case follows from \cite{MI21}, the degree-three case was established by Wang and Liu \cite{WL18}, and the degree-four case by Mozafari-Nia and Iradmusa \cite[Theorem 1.7]{MI21}. Several further graph classes were treated in \cite{MI23}. Anastos, Boyadzhiyska, Rathke and Ru\'e \cite{ABRR25} proved the stronger asymptotic estimate $\Delta+O(\log\Delta)$. Their method extends the incidence-colouring argument of Guiduli \cite{Guid97}, which in turn adapts work on star arboricity by Alon, McDiarmid and Reed \cite{AMR92}. Our proof for degree at least ten uses the same general idea of random colour sets and local transversals. With the larger palette $2\Delta+1$, however, we forbid the entire incoming colour set at a tail before seeking the transversal, rather than introducing additional colours to repair conflicts afterwards. We estimate the resulting Hall obstructions with explicit finite-degree constants.
+\begin{theorem}\label{main}
+If $D\geq2$ is an integer and $G$ has maximum degree at most $D$, then
+\[
+\chi(G^{3/3})\leq 2D+1.
+\]
+In particular the conjectured bound holds for every graph of maximum degree at least two.
+\end{theorem}
+We write $(u,v)$ for the inner vertex next to $u$ on the subdivided edge $u,(u,v),(v,u),v$, and call it an incidence. Two distinct incidences $(u,v),(x,y)$ conflict precisely when $u=x$, $u=y$ or $v=x$. Indeed, on different original edges a path of length at most three must pass through a shared original endpoint, with at least one of the two inner vertices at distance one from that endpoint. On the same original edge the two incidences conflict. A branch vertex conflicts with an incidence exactly when it is one of its two endpoints, and two branch vertices conflict exactly when they are adjacent in $G$. Consequently a proper branch colouring together with an incidence colouring avoiding both endpoint branch colours is equivalent to a proper colouring of $G^{3/3}$ (also see \cite{MI23}).
+
+\section{Random incoming colour sets: all degrees at least ten}
+\begin{lemma}[Local matching criterion]\label{criterion}
+Let $P$ be a palette and $c:V(G)\to P$ a proper vertex colouring. Suppose that for every vertex $v$ there is a set $A_v\subseteq P\setminus\{c(v)\}$, and for every $u$ the family
+\[
+\left\{A_v\setminus(A_u\cup\{c(u)\}):v\in N_G(u)\right\}
+\]
+has a system of distinct representatives, indexed by the neighbours of $u$. Then $c$ extends to a proper colouring of $G^{3/3}$ in $P$.
+\end{lemma}
+\begin{proof}
+Colour $(u,v)$ by its representative in the system at $u$. The colours of the outgoing incidences at $u$ are distinct and avoid $A_u$, while every incoming incidence at $u$ has colour in $A_u$. Thus all incidence conflicts are excluded. Also $(u,v)$ avoids $c(u)$ by construction and $c(v)$ because $A_v$ excludes it. The observation in Section 1 completes the proof.
+\end{proof}
+
+\begin{lemma}[Hall failure bound]\label{hallbound}
+Let $D\geq10$, $r=D-3$, $|P|=2D+1$, and $\Delta(G)\leq D$. For any fixed proper branch colouring $c$ in $P$, choose $A_v$ independently and uniformly among the $r$-subsets of $P\setminus\{c(v)\}$. The probability $p_u$ that the family in Lemma~\ref{criterion} has no system of distinct representatives is bounded by
+\begin{equation}\label{pD}
+p_u\leq p_D:=\sum_{j=1}^D\binom Dj\binom{D+3}{j-1}
+\left(\frac{\binom{D+j-3}{D-3}}{\binom{2D}{D-3}}\right)^j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Condition on any value of $A_u$. The available ground set for the outgoing colours at $u$ is $P\setminus(A_u\cup\{c(u)\})$, of size $D+3$. By Hall's theorem, failure implies that there is a set $J\subseteq N(u)$ of size $j\geq1$ whose lists have union of size at most $j-1$. Enlarge that union to a set $S$ of exactly $j-1$ elements of the ground set. For each $v\in J$ we then have $A_v\subseteq A_u\cup\{c(u)\}\cup S$. The set on the right has size $r+j$. For a given $J,S$ the conditional probability of this event is at most $[\binom{r+j}{r}/\binom{2D}{r}]^j$, since each $A_v$ is an independent uniform $r$-subset of a $2D$-element set (excluding $c(v)$ can only reduce the numerator). There are at most $\binom Dj\binom{D+3}{j-1}$ choices. The union bound and removal of the conditioning give \eqref{pD}.
+\end{proof}
+
+\begin{lemma}[Uniform scalar estimate]\label{scalar}
+For every integer $D\geq10$, $3(D^2+1)p_D<1$.
+\end{lemma}
+\begin{proof}
+Put
+\[
+q_{d,j}=\frac{(d+j-3)!(d+3)!}{j!(2d)!},\qquad
+T_{d,j}=(d^2+1)\binom dj\binom{d+3}{j-1}q_{d,j}^{\,j}.
+\]
+Then $(d^2+1)p_d=\sum_{j=1}^d T_{d,j}$. We show that this sum decreases for $d\geq10$.
+
+Let $b=\lceil d/2\rceil$. For $1\leq j\leq b$,
+\begin{align*}
+\frac{T_{d+1,j}}{T_{d,j}}
+&=\frac{(d+1)^2+1}{d^2+1}
+\frac{d+1}{d+1-j}\frac{d+4}{d+5-j}
+\left(\frac{(d+j-2)(d+4)}{(2d+2)(2d+1)}\right)^j.\tag{3}
+\end{align*}
+The first factor is at most $121/100$, each of the next two factors is at most two, and the expression in parentheses is at most $5/12$. For the last inequality, $j\leq(d+1)/2$ and
+\[
+5(2d+2)(2d+1)-18(d-1)(d+4)=2((d-6)^2+5)>0.
+\]
+For $j=1$ the two binomial ratios have product $(d+1)/d\leq11/10$, so (3) is less than one. For $j\geq2$, (3) is at most $(121/25)(5/12)^j\leq121/144<1$. At $j=b\geq5$ it is less than $1/10$.
+
+For the upper half of the summands compare $T_{d+1,j+1}$ with $T_{d,j}$, where $b\leq j\leq d$. Put $h=d-j$, so $0\leq h\leq d/2$, and write $q=q_{d,j}$, $q'=q_{d+1,j+1}$. Directly,
+\begin{equation}\label{highratio}
+\frac{T_{d+1,j+1}}{T_{d,j}}=
+\frac{(d+1)^2+1}{d^2+1}\frac{d+1}{d+1-h}\frac{d+4}{d-h}\,q'\left(\frac{q'}q\right)^j.
+\end{equation}
+The product forms are
+\[
+q=\prod_{i=0}^{h+2}\frac{d+3-i}{2d-i},\qquad
+q'=\prod_{i=0}^{h+2}\frac{d+4-i}{2d+2-i},
+\]
+so $q'\leq(7/11)^{h+3}$. Each factor of $q'/q$ is
+\[
+1+\frac{i-6}{(d+3-i)(2d+2-i)}.
+\]
+If $0\leq h\leq4$, all these factors are at most one. Hence \eqref{highratio} is at most
+\[
+\frac{121}{100}\frac{11}{11-h}\frac{14}{10-h}
+(7/11)^{h+3}<\frac12\quad(h=0,1,2,3,4).
+\]
+These five elementary rational inequalities can be checked by cross multiplication.
+
+If $h\geq5$, then for each $i\leq h+2$ the denominator in the factor above is at least $3d^2/4$. Discard factors at most one and use $1+x\leq e^x$ for the remaining ones. This gives
+\[
+\left(\frac{q'}q\right)^j
+\leq\exp\!\left(\frac{2j(h-4)(h-3)}{3d^2}\right)
+\leq \exp((h-4)/3),
+\]
+since $j\leq d$ and $2h\leq d$. The first three factors of \eqref{highratio} have product at most $(121/100)\cdot2\cdot(14/5)$. Using $e^{1/3}<3/2$ and $21/22<1$, (\ref{highratio}) is bounded by
+\[
+\frac{121}{100}\,2\,\frac{14}{5}(7/11)^8\frac32
+(21/22)^{h-5}<\frac13.
+\]
+In particular all upper-half ratios are less than $1/2$.
+
+Now compare the $d+1$ summands with the $d$ summands: map indices $1,\dots,b$ to the same indices, and $b+1,\dots,d+1$ to their indices minus one. The old index $b$ is the only one used twice; the total ratio of its two contributions is less than $1/10+1/2<1$. All other ratios are less than one. This proves the strict decrease of the sum.
+
+It remains to check $d=10$. Here $\binom{20}{7}=77520$. The following integer entries $a_j$ bound $10^6$ times the $j$th summand in \eqref{pD} from above. They are exact rational inequalities, not statistical estimates.
+\[
+\begin{array}{c|rrrrrrrrrr}
+j&1&2&3&4&5&6&7&8&9&10\\\hline
+\binom{7+j}{7}&8&36&120&330&792&1716&3432&6435&11440&19448\\
+a_j&1032&127&35&20&21&32&69&175&428&707
+\end{array}
+\]
+In detail, each column asserts $10^6\binom{10}{j}\binom{13}{j-1}\binom{7+j}{7}^{j}<a_j77520^{j}$, which is checked by integer multiplication. Since $\sum_j a_j=2646$ and $303\cdot2646=801738<10^6$, we have $3(10^2+1)p_{10}<1$. The strict decrease proves the lemma for every $d\geq10$.
+\end{proof}
+
+\begin{theorem}[Extension of arbitrary branch colourings]\label{large}
+For $D\geq10$ and $\Delta(G)\leq D$, every proper branch colouring in a palette of $2D+1$ colours extends to $G^{3/3}$ in that palette.
+\end{theorem}
+\begin{proof}
+Use the independent random sets of Lemma~\ref{hallbound}. The bad event at $u$ depends only on the random variables at $u$ and its neighbours. For each $u$, the union of the variable sets determining all events at vertices at distance greater than two from $u$ is disjoint from $N_G[u]$. Hence the event at $u$ is independent of the entire family of those events, not merely pairwise independent. The dependency graph is contained in $G^2$ and has maximum degree at most $D+D(D-1)=D^2$. Lemma~\ref{scalar} gives $e(D^2+1)p_D<1$, since $e<3$. The symmetric Lov\'asz local lemma therefore gives a choice avoiding all bad events. Apply Lemma~\ref{criterion}. A proper branch colouring always exists by greedy colouring, using at most $D+1$ colours.
+\end{proof}
+
+\section{Small-degree tools}
+
+We use the known incidence bounds $\ci(H)\leq5$ for $\Delta(H)\leq3$ (Maydanskiy \cite{May05}) and $\ci(H)\leq7$ for $\Delta(H)\leq4$ (Gregor--Lu\v{z}ar--Sot\'ak \cite{GLS17}). We use Haxell's independent-transversal theorem \cite{Hax95,Hax01,HW24}: a graph whose vertex set is partitioned into nonempty parts each of size at least twice its maximum degree has an independent set meeting every part once. If there are no parts, no choices are required.
+
+For an even integer $D$, any graph of maximum degree at most $D$ embeds in a simple $D$-regular graph. Repeatedly take two disjoint copies and join corresponding copies of every deficient vertex. Each deficient degree increases by one per step, and the construction terminates. A $2k$-regular graph decomposes into $k$ spanning 2-factors: orient Euler tours, form the $k$-regular bipartite tail--head graph, and repeatedly use perfect matchings. Restriction to the original graph therefore yields a decomposition into $k$ subgraphs of maximum degree two.
+
+We use Lov\'asz's ordinary $(g,f)$-factor theorem \cite{Lov70,Plu07}, not its parity-factor variant. We use the formulation for integer-valued functions $0\leq g\leq f$, in which $f$ need not be at most the original degree (see \cite[Theorem 2.22]{Plu07}). For disjoint vertex sets $S,T$ put $U=V(G)\setminus(S\cup T)$. A $(g,f)$-factor exists if and only if
+\[
+\eta(S,T)=f(S)-g(T)+d(T)-e(S,T)-q\geq0,
+\]
+where $q$ counts components $L$ of $G[U]$ on which $g=f$ pointwise and $f(L)+e(L,T)$ is odd. Here $d(X)$ is the sum of original degrees, $e(X)$ counts internal edges, and $e(X,Y)$ counts edges between disjoint sets.
+\begin{lemma}\label{oddsplit}
+Let $D$ be odd and let $p$ be an odd integer with $D/3\leq p<D$. If $G$ is bridgeless and $\Delta(G)\leq D$, then $G$ decomposes into spanning subgraphs of maximum degrees at most $p$ and $D-p$.
+\end{lemma}
+\begin{proof}
+Set $f=p$ and $g(v)=\max(0,d_G(v)-(D-p))$. Since $d_G(v)\leq D$, we have $0\leq g(v)\leq p=f(v)$, as required. As $p>0$, the equality $g(v)=f(v)$ is equivalent to $d_G(v)=D$. Every counted component $L$ therefore has $d_G(v)=D$ throughout, and $p|L|+e(L,T)$ is odd. By the handshake identity and the oddness of $D,p$, $e(S,L)$ is odd and positive. If $e(T,L)>0$, then
+\[
+p e(S,L)+(D-p)e(T,L)\geq D.
+\]
+If $e(T,L)=0$, the odd cut has size at least three by bridgelessness, and the same inequality follows from $3p\geq D$. Summing gives
+\[
+q\leq\frac{p e(S,U)+(D-p)e(T,U)}{D}.
+\]
+Substituting and using the degree-sum identities yields
+\begin{align*}
+\eta\geq{}&p|S|-\tfrac pD d(S)+\tfrac pD d(T)-g(T)\\
+&+\tfrac{2p}D e(S)+\tfrac{2(D-p)}D e(T)\geq0,
+\end{align*}
+since $d_G(v)\leq D$ and $g(v)\leq p d_G(v)/D$. Apply the theorem.
+\end{proof}
+\begin{lemma}\label{cycle}
+Let $D$ be a cycle and $P$ a five-colour palette. Given a proper colouring $\varphi$ of its branch vertices, give both incidences of $uv$ the list $P\setminus\{\varphi(u),\varphi(v)\}$. The incidences admit a colouring from these lists in any of the following cases:
+\begin{enumerate}
+\item some branch colour lies outside $P$;
+\item the cycle length is divisible by three;
+\item the length is four or five, except when a 4-cycle is bichromatic with both colours in $P$.
+\end{enumerate}
+The exceptional 4-cycle cannot be extended from the lists.
+\end{lemma}
+\begin{proof}
+In the order of the two incidences on each successive edge, the conflict graph is $C_{2n}^2$, where $n$ is the cycle length. Each list has size at least three. In case (1) four consecutive positions have lists of size at least four. Delete them and greedily colour the remaining path square. The four deleted positions form a diamond, with residual lists of sizes at least $2,3,3,2$ in order. Its two nonadjacent vertices can use a common colour if their lists intersect. The other two then retain at least two colours each. If the end lists are disjoint, choose their colours so that at least one of the chosen colours is outside the list of the first middle vertex when that list has size three; this is possible since the two end lists have union of size at least four. If the middle list is larger, any choices suffice. The first middle vertex retains at least two colours, the other at least one, so colour the latter first. This colours the diamond.
+
+In case (2), $C_{2n}^2$ has chromatic number three and is 3-choosable by Prowse--Woodall \cite{PW03}. For the remaining short cycles we may assume all branch colours belong to $P$. A nonbichromatic 4-cycle can be ordered as $(a,b,c,d)$ with $a,b,c$ distinct, and $P=\{a,b,c,e,r\}$ with $d\in\{b,r\}$. Its incidence word $(r,c,a,r,e,a,c,e)$ works in both cases. On a 5-cycle with five distinct branch colours, set $\psi(v_i)=\varphi(v_{i+2})$ (indices modulo five) and give the incidence $(u,v)$ colour $\psi(v)$. If the five branch colours are not all distinct, then, since the independence number of $C_5$ is two, each colour occurs at most twice and, up to a permutation of the colour names and an automorphism of $C_5$ (a rotation or reflection), the equality pattern is either $abacd$ (one repeated colour) or $ababc$ (two repeated colours). In the first case the repeated pair is a diagonal of $C_5$; in the second, the two repeated pairs form a matching of size two in the complement of $C_5$, and the dihedral group acts transitively on such matchings. The respective incidence words are
+\[
+(c,d,e,c,b,d,e,a,b,e),\qquad(c,d,e,c,d,e,a,d,b,e).
+\]
+Here $a,b,c,d,e$ denote distinct colours. All these words avoid the two endpoint colours and have distinct entries at cyclic distance one or two. Finally, for a bichromatic 4-cycle all eight lists are the same three-element set. A proper 3-colouring of a cycle square must be periodic with period three, which is impossible on eight positions.
+\end{proof}
+Paths of maximum degree two are always extensible from a five-colour palette: their incidence conflict graph is a path square and lists have size at least three.
+\begin{lemma}\label{bridge}
+For $D\geq2$, if every bridgeless graph of maximum degree at most $D$ has a simultaneous vertex--incidence colouring in $2D+1$ colours, then so does every graph of maximum degree at most $D$.
+\end{lemma}
+\begin{proof}
+Induct on bridges. On each side after deleting a bridge the endpoint's old degree is at most $D-1$. Its local spectrum together with its branch colour uses at most $2D-1$ colours. Choose two unused colours on each side. Permute one side so the two pairs agree, and so the endpoint branch colours are different; both branch colours are outside their respective pairs and a different target is available. Assign the two free colours to the two new incidences. This is a valid simultaneous colouring. Components cause no additional conflicts.
+\end{proof}
+
+\begin{lemma}\label{subfive}
+Every graph of maximum degree at most five has an incidence colouring in nine colours.
+\end{lemma}
+\begin{proof}
+For a bridgeless graph apply Lemma~\ref{oddsplit} with $D=5,p=3$ to get parts of maximum degrees two and three. The first uses four incidence colours by greedy colouring its path squares and the Prowse--Woodall cycle-square bound \cite{PW03}; the second uses five by \cite{May05}. The palettes are disjoint. For graphs with bridges induct on the number of bridges. After removing a bridge, at each endpoint there is a colour outside the local spectrum (old degree at most four). Use it for the new outgoing incidence. For the new incoming incidence choose any old incoming colour if it exists, or a different colour if the endpoint was isolated. The two prescribed colours are distinct at each endpoint. Permute one side's palette so that its outgoing and incoming choices agree respectively with the other side's incoming and outgoing choices. This extends the incidence colouring.
+\end{proof}
+
+\section{Completing degrees five through nine}
+For $D=5$, split a bridgeless graph into parts of maximum degrees two and three using Lemma~\ref{oddsplit}. Colour branch vertices with six colours by greedy colouring. The degree-two incidences have lists of size at least four after forbidding the two branch colours. The incidence conflict graph of a path component is a path square, while for a cycle component of length $n\geq3$ it is $C_m^2$ with $m=2n$ even and at least six. Path squares are 2-degenerate and hence 3-choosable. For every even $m\geq6$, write $m=3s+4t$ as follows: if $m\equiv0\pmod4$, take $s=0$ and $t=m/4$; if $m\equiv2\pmod4$, take $s=2$ and $t=(m-6)/4$. Concatenating $s$ copies of $012$ and $t$ copies of $0123$ gives a proper 4-colouring of $C_m^2$: within each block this is immediate, and across each block boundary (including the cyclic boundary) the last symbol differs from the first two symbols while the penultimate symbol differs from the first. The result for lists then follows from the theorem of Prowse--Woodall that powers of circuits are chromatic-choosable \cite{PW03}. Thus they can use the same six-colour palette; the subcubic remainder uses a disjoint five-colour palette. Lemma~\ref{bridge} handles bridges, giving eleven colours.
+
+For $D=6$, split into parts of maximum degrees two and four. By Brooks' theorem each connected component other than $K_7$ has a proper six-colour branch colouring. Extend the degree-two incidences from four-element lists as above; colour the subquartic remainder in seven disjoint colours. For completeness, on $K_{D+1}$, $D\geq2$, label the vertices $0,\ldots,D$ and colour them by their labels. Give $(u,v)$ colour $D+v$ if $v\neq0$, and colour $1$ if $v=0,u\neq1$ or colour $2$ if $v=0,u=1$. Outgoing colours are distinct, incoming and outgoing colours are disjoint, and both endpoint colours are avoided. This proves the thirteen-colour bound at $D=6$.
+
+\begin{lemma}[Two five-colour palettes]\label{twopalette}
+Let $2\leq D\leq9$ be an integer, let $G$ have maximum degree at most $D$, and let $G=F\sqcup Q\sqcup H$ be a spanning edge decomposition with $\Delta(F),\Delta(Q)\leq2$. If $H$ has a $k$-incidence colouring, then $G^{3/3}$ has a $(10+k)$-colouring.
+\end{lemma}
+\begin{proof}
+Let $A,B$ be disjoint five-colour palettes, reserved for $F,Q$ respectively. A third disjoint $k$-colour palette is for $H$. Our aim is to colour branch vertices in $A\cup B$ so that every cycle of $F,Q$ can be coloured by Lemma~\ref{cycle} in its own palette.
+
+First reserve one vertex on every 4-cycle of $Q$, distributing the reservations so that each component $C$ of $F$ receives at most $\lceil|C|/4\rceil$. Indeed, make a bipartite graph between the 4-cycles of $Q$ and the components of $F$, with adjacency indicating intersection and right-hand capacities $\lceil|C|/4\rceil$. Any collection of $x$ such 4-cycles contains $4x$ distinct vertices, so the capacities of the neighbouring components sum to at least $x$. The capacitated Hall condition follows by replacing each right-hand component by its capacity many copies. Choose a vertex in the intersection for each match. Symmetrically reserve one vertex on every 4-cycle of $F$ with the analogous condition for components of $Q$. Let $W$ be the union of the reserved vertices.
+
+For a cycle $C$ of $F$ of length $n\geq7$, the first reservation scheme places at most $\lceil n/4\rceil$ reserved vertices on $C$, by the capacity assigned to its component of $F$. The second scheme places none on $C$, since the 4-cycles of $F$ are other components of $F$ and hence are vertex-disjoint from $C$. The symmetric statement holds for a cycle of $Q$. Thus every cycle of length $n\geq7$ has at least $n-\lceil n/4\rceil\geq5$ unreserved vertices.
+
+Call a cycle requiring an external witness one of length at least seven not divisible by three. For each requiring cycle of $F$ make an option part consisting of pairs $(v,b)$ with $v$ an unreserved vertex of that cycle and $b\in B$; for $Q$ use pairs $(v,a)$ with $a\in A$. Join options in different parts if they assign different colours to the same vertex or the same colour to adjacent vertices. Every part contains at least 25 options. For an option $(v,b)$ belonging to an $F$-cycle part, at most one $Q$-cycle part contains $v$, since the components of $Q$ are vertex-disjoint; that part contributes at most five options at $v$. Same-colour conflicts can only come from other $F$-cycle parts, because the palettes $A$ and $B$ are disjoint. The two neighbours of $v$ on its own $F$-cycle belong to the same part and therefore create no edges of the option graph to $(v,b)$. Each of the remaining at most $D-2$ neighbours belongs to at most one $F$-cycle part and contributes at most one option of colour $b$. The symmetric argument applies to a $Q$-option. Thus the maximum degree is at most $5+D-2=D+3\leq12$. Haxell's theorem gives compatible choices. They specify a proper partial branch colouring with an external colour witness for every requiring cycle. Complete this partial colouring greedily in $A\cup B$, since $D\leq9$.
+
+A bad 4-cycle is one whose branch colours alternate between two colours in its own factor palette. Suppose first that the target bad cycle lies in $F$, and write it as $vxzyv$, with $\varphi(x)=\varphi(y)$ and $\varphi(v)=\varphi(z)$. Take its reserved vertex $v\in W$. Forbid all colours on $N_G(v)$ and the current colour $\varphi(v)$. Since $x,y$ have the same colour and $\varphi(v)$ differs from every neighbour colour, this forbids at most $(d_G(v)-1)+1=d_G(v)\leq D$ colours. Since $\Delta(F),\Delta(Q)\leq2$, the only other 4-cycle whose status can change is a 4-cycle of $Q$ through $v$. If it could become bad after recolouring $v$, write it as $vx'z'y'v$; its other three vertices must have colours in $B$, and $\varphi(x')=\varphi(y')$. Edge-disjointness of $F,Q$ makes $x',y'$ distinct from $x,y$. Thus the neighbours of $v$ contain two disjoint monochromatic pairs, so they use at most $d_G(v)-2$ colours. In this case also forbid $\varphi(z')$, the colour of the opposite vertex of the $Q$-cycle. Together with $\varphi(v)$ this adds at most two colours, so at most $(d_G(v)-2)+2=d_G(v)\leq D$ colours are forbidden. (The colour $\varphi(z')$ may already occur on another neighbour, which only improves the bound.) The argument is symmetric if the target bad cycle lies in $Q$. Since the palette $A\cup B$ has ten colours and $D\leq9$, a new colour is available. This removes the target bad cycle and creates none; it changes no fixed witness, which was chosen outside $W$. Repeat until there is no bad cycle.
+
+Lemma~\ref{cycle} now applies on every cycle of both factors; paths use the path-square greedy list argument. Colour their incidences in $A$ and $B$ respectively. The $H$ incidences in the third palette avoid all branch colours. Disjoint palettes prevent inter-factor conflicts. This proves the lemma.
+\end{proof}
+For $D=7$ and $D=9$, first assume the graph bridgeless. Lemma~\ref{oddsplit} with $p=D-4$ gives a part of maximum degree at most four and a remainder of maximum degree at most $D-4$. Apply the even-degree decomposition from the preceding paragraph with parameter $4$ to the former, obtaining two spanning subgraphs of maximum degree at most two. For $D=8$, decompose $G$ into four spanning subgraphs of maximum degree at most two by the even-degree decomposition above; take two as $F,Q$ and let $H$ be the union of the other two, so that $\Delta(H)\leq4$. Apply Lemma~\ref{twopalette} with $k=5,7,9$ for $D=7,8,9$, respectively, using \cite{May05}, \cite{GLS17} and Lemma~\ref{subfive}. The totals are $15,17,19$. Restore bridges for odd $D$ by Lemma~\ref{bridge}. This proves the conjectured bound for all degrees five through nine.
+
+\medskip
+Graphs of maximum degree at most one require at most four colours, since their components are isolated vertices or single edges. The previously known degrees two through four \cite{MI21,WL18}, the preceding small-degree proof and Theorem~\ref{large} cover all integers $D\geq2$. This finishes the proof of Theorem~\ref{main}.
+
+\section{Comments on the method}
+The large-degree argument imposes a stronger requirement than existence of an unconstrained simultaneous colouring: every proper branch colouring in the full palette can be extended. It avoids any connectivity, regularity, factorisation or graph-order restrictions. Its numerical verification consists only of the explicit scalar base inequalities in Lemma~\ref{scalar}; the passage to arbitrarily large degree is analytic. Independent arithmetic and graph-witness checks accompany the manuscript but are not premises of the local lemma argument. The large-degree argument is not an improvement on the asymptotic $\Delta+O(\log\Delta)$ estimate of \cite{ABRR25}; its purpose is the exact finite coefficient bound and a small explicit starting degree. In the extension theorem each vertex also has at most $D-3$ distinct colours on incoming incidences, directly from the construction. The upper bound is not claimed to be sharp for general $D$.
+
+\begin{thebibliography}{99}
+\bibitem{AMR92} N. Alon, C. McDiarmid and B. Reed, Star arboricity, \emph{Combinatorica} \textbf{12} (1992), 375--380.
+\bibitem{Guid97} B. Guiduli, On incidence coloring and star arboricity of graphs, \emph{Discrete Math.} \textbf{163} (1997), 275--278. \href{https://doi.org/10.1016/0012-365X(95)00342-T}{doi:10.1016/0012-365X(95)00342-T}.
+\bibitem{WL18} F. Wang and X. Liu, Coloring 3-power of 3-subdivision of subcubic graph, \emph{Discrete Math. Algorithms Appl.} \textbf{10} (2018), no. 3, 1850041.
+\bibitem{MI21} M. Mozafari-Nia and M. N. Iradmusa, A note on coloring of $3/3$-power of subquartic graphs, \emph{Australas. J. Combin.} \textbf{79} (2021), 454--460.
+\bibitem{MI23} M. Mozafari-Nia and M. N. Iradmusa, Simultaneous coloring of vertices and incidences of graphs, \emph{Australas. J. Combin.} \textbf{85} (2023), 287--307.
+\bibitem{May05} M. Maydanskiy, The incidence coloring conjecture for graphs of maximum degree 3, \emph{Discrete Math.} \textbf{292} (2005), 131--141. \href{https://doi.org/10.1016/j.disc.2005.02.003}{doi:10.1016/j.disc.2005.02.003}.
+\bibitem{GLS17} P. Gregor, B. Lu\v{z}ar and R. Sot\'ak, Note on incidence chromatic number of subquartic graphs, \emph{J. Combin. Optim.} \textbf{34} (2017), 174--181. \href{https://doi.org/10.1007/s10878-016-0072-2}{doi:10.1007/s10878-016-0072-2}.
+\bibitem{Hax95} P. E. Haxell, A condition for matchability in hypergraphs, \emph{Graphs Combin.} \textbf{11} (1995), 245--248.
+\bibitem{Hax01} P. E. Haxell, A note on vertex list colouring, \emph{Combin. Probab. Comput.} \textbf{10} (2001), 345--347.
+\bibitem{HW24} P. Haxell and R. Wdowinski, Degree criteria and stability for independent transversals, \emph{J. Graph Theory} \textbf{106} (2024), 352--371. \href{https://doi.org/10.1002/jgt.23085}{doi:10.1002/jgt.23085}.
+\bibitem{PW03} A. Prowse and D. R. Woodall, Choosability of powers of circuits, \emph{Graphs Combin.} \textbf{19} (2003), 137--144. \href{https://doi.org/10.1007/s00373-002-0486-8}{doi:10.1007/s00373-002-0486-8}.
+\bibitem{Lov70} L. Lov\'asz, Subgraphs with prescribed valencies, \emph{J. Combin. Theory} \textbf{8} (1970), 391--416.
+\bibitem{Plu07} M. D. Plummer, Graph factors and factorization: 1985--2003, \emph{Discrete Math.} \textbf{307} (2007), 791--821, Theorem 2.22.
+\bibitem{ABRR25} M. Anastos, S. Boyadzhiyska, S. Rathke and J. Ru\'e, On the chromatic number of powers of subdivisions of graphs, \emph{Discrete Appl. Math.} \textbf{360} (2025), 506--511. \href{https://doi.org/10.1016/j.dam.2024.10.002}{doi:10.1016/j.dam.2024.10.002}.
+\end{thebibliography}
+\end{document}
